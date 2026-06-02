@@ -150,7 +150,7 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
 
 /* Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(10,18,35,0.6);display:flex;align-items:flex-end;z-index:200;padding:0}
-.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:400px;margin:0 auto;animation:slideUp 0.2s ease}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:400px;margin:0 auto;animation:slideUp 0.2s ease;max-height:85vh;overflow-y:auto;}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .modal-title{font-size:16px;font-weight:600;color:var(--text1);margin-bottom:16px}
 .modal-field{margin-bottom:12px}
@@ -192,18 +192,17 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
 
   <div class="pages">
 
-    <!-- DASHBOARD -->
     <div id="dashboard" class="page active">
       <div class="chip" id="month-chip">มิถุนายน 2569</div>
 
       <div class="hero-card">
         <div class="hero-label">เงินคงเหลือเดือนนี้</div>
-        <div class="hero-val" id="h-remain">11,874</div>
-        <div class="hero-sub" id="h-remain-sub">44% ของรายได้สุทธิ</div>
-        <div class="prog-bar" style="margin-top:10px"><div class="prog-fill" id="h-bar" style="width:44%"></div></div>
+        <div class="hero-val" id="h-remain">0</div>
+        <div class="hero-sub" id="h-remain-sub">0% ของรายได้สุทธิ</div>
+        <div class="prog-bar" style="margin-top:10px"><div class="prog-fill" id="h-bar" style="width:0%"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9ab8;margin-top:4px">
-          <span>Fix Cost <span style="color:var(--mint3)" id="h-fixpct">56%</span></span>
-          <span>คงเหลือ <span style="color:var(--mint3)" id="h-remainpct">44%</span></span>
+          <span>Fix Cost <span style="color:var(--mint3)" id="h-fixpct">0%</span></span>
+          <span>คงเหลือ <span style="color:var(--mint3)" id="h-remainpct">0%</span></span>
         </div>
       </div>
 
@@ -259,7 +258,6 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
       </div>
     </div>
 
-    <!-- TIMELINE -->
     <div id="timeline" class="page">
       <div class="sec-title">ความคืบหน้า</div>
       <div class="card" style="margin-bottom:10px">
@@ -278,7 +276,7 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
           <div style="text-align:right">
             <div style="font-size:11px;color:var(--text3)">เหลืออีก</div>
             <div style="font-size:20px;font-weight:600;color:var(--mint)" id="g-remain">42,500</div>
-            <div style="font-size:11px;color:var(--text3)" id="g-months">6 เดือน</div>
+            <div style="font-size:11px;color:var(--text3)" id="g-months">45,000 บาท</div>
           </div>
         </div>
       </div>
@@ -295,52 +293,15 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
         </div>
       </div>
 
-      <div class="sec-title">รายเดือน</div>
-      <div class="card">
-        <div class="tl-row">
-          <div class="tl-dot now"></div><div class="tl-line"></div>
-          <div><div class="tl-month">มิ.ย. 69 <span class="badge amber">ปัจจุบัน</span></div><div class="tl-sub">ออม 2,500 (พิเศษ)</div></div>
-          <div class="tl-right"><div class="tl-amt">2,500</div><div class="tl-cum">สะสม 2,500</div></div>
+      <div class="sec-title">รายเดือน <button class="card-action" onclick="openModal('addtimeline')">+ เพิ่มเป้ารายเดือน</button></div>
+      <div class="card" id="timeline-list">
         </div>
-        <div class="tl-row">
-          <div class="tl-dot future"></div><div class="tl-line"></div>
-          <div><div class="tl-month">ก.ค. 69</div><div class="tl-sub">เป้า 7,000</div></div>
-          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 9,500</div></div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-dot future"></div><div class="tl-line"></div>
-          <div><div class="tl-month">ส.ค. 69</div><div class="tl-sub">เป้า 7,000</div></div>
-          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 16,500</div></div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-dot future"></div><div class="tl-line"></div>
-          <div><div class="tl-month">ก.ย. 69</div><div class="tl-sub">เป้า 7,000</div></div>
-          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 23,500</div></div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-dot future"></div><div class="tl-line"></div>
-          <div><div class="tl-month">ต.ค. 69 <span class="badge green">หนี้หมด</span></div><div class="tl-sub">เป้า 8,500 · +3,991 ว่าง</div></div>
-          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum">สะสม 32,000</div></div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-dot future"></div><div class="tl-line"></div>
-          <div><div class="tl-month">พ.ย. 69</div><div class="tl-sub">เป้า 8,500</div></div>
-          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum">สะสม 40,500</div></div>
-        </div>
-        <div class="tl-row" style="border:none">
-          <div class="tl-dot goal"></div>
-          <div><div class="tl-month">ธ.ค. 69 <span class="badge navy">ถึงเป้า!</span></div><div class="tl-sub">เป้า 8,500</div></div>
-          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum" style="color:var(--mint);font-weight:600">49,000 🎉</div></div>
-        </div>
-      </div>
     </div>
 
-    <!-- FIX COST -->
     <div id="fixcost" class="page">
       <div class="sec-title">รายจ่ายประจำ <button class="card-action" onclick="openModal('addfix')"><i class="ti ti-plus" aria-hidden="true"></i> เพิ่ม</button></div>
       <div class="card" id="fix-list">
-        <!-- rendered by JS -->
-      </div>
+        </div>
       <div class="card">
         <div class="card-title">หลัง ต.ค. 69</div>
         <div class="fix-row"><div style="flex:1;font-size:13px;color:var(--text2)">Fix Cost ใหม่</div><div style="font-size:14px;font-weight:600;color:var(--mint)">11,260 บาท</div></div>
@@ -348,13 +309,11 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
       </div>
     </div>
 
-    <!-- HISTORY -->
     <div id="history" class="page">
       <div class="sec-title">รายการทั้งหมด</div>
       <div class="card" id="tx-full"></div>
     </div>
 
-    <!-- ADD -->
     <div id="add" class="page">
       <div class="type-row">
         <button class="type-btn active exp" onclick="setType('exp',this)"><i class="ti ti-trending-down" aria-hidden="true"></i>รายจ่าย</button>
@@ -374,6 +333,7 @@ html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;fo
         <button class="cat-btn" onclick="setCat(this)" data-cat="หนี้"><i class="ti ti-credit-card" aria-hidden="true"></i>หนี้</button>
         <button class="cat-btn" onclick="setCat(this)" data-cat="คอนโด"><i class="ti ti-home" aria-hidden="true"></i>คอนโด</button>
         <button class="cat-btn" onclick="setCat(this)" data-cat="Bigbike"><i class="ti ti-motorbike" aria-hidden="true"></i>Bigbike</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="ออม"><i class="ti ti-piggy-bank" aria-hidden="true"></i>ออมเงิน</button>
         <button class="cat-btn" onclick="setCat(this)" data-cat="อื่นๆ"><i class="ti ti-dots" aria-hidden="true"></i>อื่นๆ</button>
       </div>
       <div class="field-label">หมายเหตุ</div>
@@ -409,7 +369,7 @@ const ICONS = {อาหาร:'ti-fork',เดินทาง:'ti-bus',ขอ�
 
 let state = {
   salary: 28000, sso: 875, goal: GOAL_DEFAULT,
-  saved: 2500, budget: 4000, used: 465,
+  budget: 4000,
   txs: [
     {date:'2569-06-01',type:'sav',cat:'ออม',amt:2500,note:'โอนออม'},
     {date:'2569-06-01',type:'exp',cat:'อาหาร',amt:385,note:'วัตถุดิบ'},
@@ -425,6 +385,15 @@ let state = {
     {name:'ATS',ico:'ti-credit-card',amt:560,installLeft:4,remaining:2240,dueDate:'ต.ค. 69'},
     {name:'OK PLUS',ico:'ti-shield',amt:910,installLeft:10,remaining:9100,dueDate:'เม.ย. 70'}
   ],
+  timelineItems: [
+    {month:'มิ.ย. 69', sub:'ออม 2,500 (พิเศษ)', amt:2500, badge:'ปัจจุบัน', badgeCls:'amber', dotCls:'now'},
+    {month:'ก.ค. 69', sub:'เป้า 7,000', amt:7000, badge:'', badgeCls:'', dotCls:'future'},
+    {month:'ส.ค. 69', sub:'เป้า 7,000', amt:7000, badge:'', badgeCls:'', dotCls:'future'},
+    {month:'ก.ย. 69', sub:'เป้า 7,000', amt:7000, badge:'', badgeCls:'', dotCls:'future'},
+    {month:'ต.ค. 69', sub:'เป้า 8,500 · +3,991 ว่าง', amt:8500, badge:'หนี้หมด', badgeCls:'green', dotCls:'future'},
+    {month:'พ.ย. 69', sub:'เป้า 8,500', amt:8500, badge:'', badgeCls:'', dotCls:'future'},
+    {month:'ธ.ค. 69', sub:'เป้า 8,500', amt:8500, badge:'ถึงเป้า!', badgeCls:'navy', dotCls:'goal'}
+  ],
   editFixIdx: -1,
   currentType: 'exp',
   amt: ''
@@ -433,7 +402,10 @@ let state = {
 function loadState(){
   try{
     const s=localStorage.getItem('saveup_state');
-    if(s)Object.assign(state,JSON.parse(s));
+    if(s) {
+      const parsed = JSON.parse(s);
+      Object.assign(state, parsed);
+    }
   }catch(e){}
 }
 function saveState(){
@@ -463,15 +435,25 @@ async function syncToSheet(tx){
 function fmt(n){return Math.round(n).toLocaleString('th-TH');}
 
 function updateUI(){
+  // คำนวณรายรับ รายจ่าย และออมเงินจากรายการจริง (Dynamic Calculation)
+  const totalInc = state.txs.filter(t => t.type === 'inc').reduce((s, t) => s + t.amt, 0);
+  const totalExp = state.txs.filter(t => t.type === 'exp').reduce((s, t) => s + t.amt, 0);
+  const totalSav = state.txs.filter(t => t.type === 'sav').reduce((s, t) => s + t.amt, 0);
+
   const net=state.salary-state.sso;
   const fc=state.fixItems.reduce((s,i)=>s+i.amt,0);
-  const remain=net-fc;
-  const fixPct=Math.round((fc/net)*100);
+  
+  // เงินคงเหลือเดือนนี้ = รายรับสุทธิ - FixCost + รายรับอื่นๆ - รายจ่ายอื่นๆ - เงินออม
+  const remain = net - fc + totalInc - totalExp - totalSav;
+  
+  const fixPct=net > 0 ? Math.round((fc/net)*100) : 0;
   const remPct=100-fixPct;
-  const savPct=Math.round((state.saved/state.goal)*100);
+  const savPct=state.goal > 0 ? Math.min(Math.round((totalSav/state.goal)*100), 100) : 0;
   const perday=Math.round(state.budget/30);
-  const todayLeft=Math.max(0,perday-Math.min(state.used,perday));
-  const budPct=Math.min(Math.round((state.used/state.budget)*100),100);
+  
+  // ยอดกินใช้ประเมินจาก รายจ่ายฝั่ง exp ทั้งหมด
+  const todayLeft=Math.max(0,perday-Math.min(totalExp,perday));
+  const budPct=state.budget > 0 ? Math.min(Math.round((totalExp/state.budget)*100),100) : 0;
 
   // Topbar month
   const now=new Date();
@@ -481,14 +463,14 @@ function updateUI(){
   // Hero
   document.getElementById('h-remain').textContent=fmt(remain);
   document.getElementById('h-remain-sub').textContent=remPct+'% ของรายได้สุทธิ';
-  document.getElementById('h-bar').style.width=remPct+'%';
+  document.getElementById('h-bar').style.width=Math.max(0, Math.min(remPct, 100))+'%';
   document.getElementById('h-fixpct').textContent=fixPct+'%';
   document.getElementById('h-remainpct').textContent=remPct+'%';
   document.getElementById('h-budget').textContent=fmt(state.budget);
   document.getElementById('h-daily').textContent='~'+fmt(perday)+' บ./วัน';
   document.getElementById('h-net').textContent=fmt(net);
   document.getElementById('h-sso-sub').textContent='หลังหัก SSO '+fmt(state.sso);
-  document.getElementById('h-saved').textContent=fmt(state.saved);
+  document.getElementById('h-saved').textContent=fmt(totalSav);
   document.getElementById('h-saved-sub').textContent=savPct+'% ของเป้า '+fmt(state.goal);
   const mc=125.7;
   document.getElementById('mini-ring').setAttribute('stroke-dashoffset',(mc-(mc*(savPct/100))).toFixed(1));
@@ -496,18 +478,18 @@ function updateUI(){
   // Daily
   document.getElementById('d-perday').textContent=fmt(perday);
   document.getElementById('d-today').textContent=fmt(todayLeft);
-  document.getElementById('d-today-sub').textContent='หลังหัก '+fmt(Math.min(state.used,perday))+' บาท';
-  document.getElementById('d-used-lbl').textContent='ใช้ไป '+fmt(state.used)+' บาท';
+  document.getElementById('d-today-sub').textContent='หลังหัก '+fmt(Math.min(totalExp,perday))+' บาท';
+  document.getElementById('d-used-lbl').textContent='ใช้ไป '+fmt(totalExp)+' บาท';
   document.getElementById('d-budget-lbl').textContent='งบ '+fmt(state.budget);
   document.getElementById('d-prog').style.width=budPct+'%';
-  document.getElementById('d-remain-lbl').textContent='เหลือ '+fmt(state.budget-state.used)+' บาท';
+  document.getElementById('d-remain-lbl').textContent='เหลือ '+fmt(state.budget-totalExp)+' บาท';
   document.getElementById('d-pct-lbl').textContent=budPct+'%';
 
   // Goal ring
   document.getElementById('g-pct').textContent=savPct+'%';
-  document.getElementById('g-sub').textContent='สะสม '+fmt(state.saved)+' / เป้า '+fmt(state.goal);
-  document.getElementById('g-remain').textContent=fmt(Math.max(0,state.goal-state.saved));
-  document.getElementById('g-months').textContent=state.goal+' บาท';
+  document.getElementById('g-sub').textContent='สะสม '+fmt(totalSav)+' / เป้า '+fmt(state.goal);
+  document.getElementById('g-remain').textContent=fmt(Math.max(0,state.goal-totalSav));
+  document.getElementById('g-months').textContent=fmt(state.goal)+' บาท';
   const gc=150.8;
   document.getElementById('goal-ring').setAttribute('stroke-dashoffset',(gc-(gc*(savPct/100))).toFixed(1));
 
@@ -515,12 +497,15 @@ function updateUI(){
   const prev=state.txs.slice(0,5);
   document.getElementById('tx-preview').innerHTML=renderTxList(prev);
 
-  // Tx full
+  // Tx full (มีปุ่มลิงก์ไปหน้าบันทึก เพื่อทำรายการ)
   document.getElementById('tx-full').innerHTML=renderTxList(state.txs)+
-    `<button class="fab" style="margin-top:10px" onclick="openModal('addtx')"><i class="ti ti-plus" aria-hidden="true"></i>เพิ่มรายการ</button>`;
+    `<button class="fab" style="margin-top:10px" onclick="showPage('add',document.querySelectorAll('.nav-btn')[4])"><i class="ti ti-plus" aria-hidden="true"></i>เพิ่มรายการ</button>`;
 
   // Fix list
   renderFixList();
+
+  // Timeline list
+  renderTimelineList();
 
   saveState();
 }
@@ -530,13 +515,13 @@ function renderTxList(list){
   return list.map((t,i)=>`
     <div class="tx-row">
       <div class="tx-ico ${t.type}"><i class="ti ${ICONS[t.cat]||'ti-dots'}" aria-hidden="true"></i></div>
-      <div>
-        <div class="tx-name">${t.cat}${t.note?' · '+t.note:''}</div>
+      <div style="flex:1; min-width:0;">
+        <div class="tx-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.cat}${t.note?' · '+t.note:''}</div>
         <div class="tx-cat">${t.date}</div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
         <div class="tx-amt ${t.type}">${t.type==='inc'?'+':'-'}${fmt(t.amt)}</div>
-        <button onclick="openModal('edittx',${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:4px" aria-label="แก้ไข"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button onclick="openModal('edittx',${state.txs.indexOf(t)})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:4px" aria-label="แก้ไข"><i class="ti ti-edit" aria-hidden="true"></i></button>
       </div>
     </div>`).join('');
 }
@@ -569,11 +554,44 @@ function renderFixList(){
     `<div class="summary-total"><span>Fix Cost รวม</span><strong>${fmt(total)} บาท</strong></div>`;
 }
 
+function renderTimelineList() {
+  let cumulative = 0;
+  const html = state.timelineItems.map((item, idx) => {
+    cumulative += item.amt;
+    const badgeHtml = item.badge ? `<span class="badge ${item.badgeCls}">${item.badge}</span>` : '';
+    return `
+      <div class="tl-row">
+        <div class="tl-dot ${item.dotCls}"></div><div class="tl-line"></div>
+        <div style="flex:1">
+          <div class="tl-month">${item.month} ${badgeHtml}</div>
+          <div class="tl-sub">${item.sub}</div>
+          <div style="margin-top: 4px;">
+            <button onclick="openModal('edittimeline',${idx})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:11px;padding:2px" aria-label="แก้ไข"><i class="ti ti-edit"></i> แก้ไข</button>
+            <button onclick="deleteTimeline(${idx})" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:11px;padding:2px;margin-left:6px;" aria-label="ลบ"><i class="ti ti-trash"></i> ลบ</button>
+          </div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-amt">${fmt(item.amt)}</div>
+          <div class="tl-cum">สะสม ${fmt(cumulative)}</div>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('timeline-list').innerHTML = html || '<div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">ยังไม่มีเป้าหมายรายเดือน</div>';
+}
+
 function deleteFix(idx){
   if(confirm('ลบ '+state.fixItems[idx].name+'?')){
     state.fixItems.splice(idx,1);
     updateUI();
     showToast('ลบแล้ว');
+  }
+}
+
+function deleteTimeline(idx){
+  if(confirm('ลบเป้าหมายเดือน '+state.timelineItems[idx].month+'?')){
+    state.timelineItems.splice(idx,1);
+    updateUI();
+    showToast('ลบเป้าหมายแล้ว');
   }
 }
 
@@ -590,18 +608,16 @@ function openModal(type,idx){
   } else if(type==='budget'){
     html=`<div class="modal-title">แก้ไขงบกินอยู่</div>
       <div class="modal-field"><label class="modal-label">งบต่อเดือน (บาท)</label><input class="modal-inp" id="mb1" type="number" value="${state.budget}"/></div>
-      <div class="modal-field"><label class="modal-label">ยอดที่ใช้ไปแล้ว (บาท)</label><input class="modal-inp" id="mb2" type="number" value="${state.used}"/></div>
       <div class="modal-row">
         <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
-        <button class="btn-ok" onclick="state.budget=+document.getElementById('mb1').value||state.budget;state.used=+document.getElementById('mb2').value||0;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
+        <button class="btn-ok" onclick="state.budget=+document.getElementById('mb1').value||state.budget;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
       </div>`;
   } else if(type==='goal'){
     html=`<div class="modal-title">ตั้งเป้าหมายออม</div>
-      <div class="modal-field"><label class="modal-label">เป้าหมาย (บาท)</label><input class="modal-inp" id="mg1" type="number" value="${state.goal}"/></div>
-      <div class="modal-field"><label class="modal-label">ออมสะสมแล้ว (บาท)</label><input class="modal-inp" id="mg2" type="number" value="${state.saved}"/></div>
+      <div class="modal-field"><label class="modal-label">เป้าหมายรวม (บาท)</label><input class="modal-inp" id="mg1" type="number" value="${state.goal}"/></div>
       <div class="modal-row">
         <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
-        <button class="btn-ok" onclick="state.goal=+document.getElementById('mg1').value||state.goal;state.saved=+document.getElementById('mg2').value||0;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
+        <button class="btn-ok" onclick="state.goal=+document.getElementById('mg1').value||state.goal;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
       </div>`;
   } else if(type==='addfix'){
     html=`<div class="modal-title">เพิ่มรายจ่ายประจำ</div>
@@ -639,13 +655,88 @@ function openModal(type,idx){
   } else if(type==='edittx'){
     const tx=state.txs[idx];
     html=`<div class="modal-title">แก้ไขรายการ</div>
+      <div class="modal-field"><label class="modal-label">ประเภท</label>
+        <select class="modal-inp" id="tt" style="-webkit-appearance:none;appearance:none;">
+          <option value="exp" ${tx.type==='exp'?'selected':''}>รายจ่าย</option>
+          <option value="inc" ${tx.type==='inc'?'selected':''}>รายรับ</option>
+          <option value="sav" ${tx.type==='sav'?'selected':''}>ออมเงิน</option>
+        </select>
+      </div>
+      <div class="modal-field"><label class="modal-label">หมวดหมู่</label><input class="modal-inp" id="tc" type="text" value="${tx.cat}"/></div>
       <div class="modal-field"><label class="modal-label">จำนวน (บาท)</label><input class="modal-inp" id="ta" type="number" value="${tx.amt}"/></div>
       <div class="modal-field"><label class="modal-label">หมายเหตุ</label><input class="modal-inp" id="tn" type="text" value="${tx.note}"/></div>
       <div class="modal-row">
         <button class="btn-danger" onclick="state.txs.splice(${idx},1);updateUI();closeModal();showToast('ลบแล้ว')">ลบ</button>
         <button class="btn-ok" onclick="
+          state.txs[${idx}].type=document.getElementById('tt').value;
+          state.txs[${idx}].cat=document.getElementById('tc').value;
           state.txs[${idx}].amt=+document.getElementById('ta').value||state.txs[${idx}].amt;
           state.txs[${idx}].note=document.getElementById('tn').value;
+          updateUI();closeModal();showToast('แก้ไขแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='addtimeline'){
+    html=`<div class="modal-title">เพิ่มเป้าหมายรายเดือน</div>
+      <div class="modal-field"><label class="modal-label">เดือน/ปี (เช่น ม.ค. 70)</label><input class="modal-inp" id="tlm" type="text" placeholder="ม.ค. 70"/></div>
+      <div class="modal-field"><label class="modal-label">เป้าหมายย่อย/รายละเอียด</label><input class="modal-inp" id="tls" type="text" placeholder="เป้า 7,000"/></div>
+      <div class="modal-field"><label class="modal-label">จำนวนเงินออมเดือนนี้ (บาท)</label><input class="modal-inp" id="tla" type="number" placeholder="0"/></div>
+      <div class="modal-field"><label class="modal-label">Badge ข้อความชี้บ่ง (ไม่บังคับ)</label><input class="modal-inp" id="tlb" type="text" placeholder="เช่น หนี้หมด / ปัจจุบัน"/></div>
+      <div class="modal-field"><label class="modal-label">สี Badge</label>
+        <select class="modal-inp" id="tlbc">
+          <option value="navy">น้ำเงิน (สำเร็จ)</option>
+          <option value="amber">ส้ม (ปัจจุบัน)</option>
+          <option value="green">เขียว (ข่าวดี)</option>
+          <option value="red">แดง (เร่งด่วน)</option>
+        </select>
+      </div>
+      <div class="modal-field"><label class="modal-label">ประเภทไอคอนจุดไข่ปลา</label>
+        <select class="modal-inp" id="tldc">
+          <option value="future">วงกลมสีเทา (อนาคต)</option>
+          <option value="now">วงกลมเรืองแสงส้ม (ปัจจุบัน)</option>
+          <option value="done">วงกลมสีเขียว (ผ่านแล้ว)</option>
+          <option value="goal">วงกลมสีน้ำเงิน (เป้าหมายสูงสุด)</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="
+          const m=document.getElementById('tlm').value;
+          const a=+document.getElementById('tla').value;
+          if(!m){alert('กรุณากรอกเดือน');return;}
+          state.timelineItems.push({month:m,sub:document.getElementById('tls').value,amt:a,badge:document.getElementById('tlb').value,badgeCls:document.getElementById('tlbc').value,dotCls:document.getElementById('tldc').value});
+          updateUI();closeModal();showToast('เพิ่มแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='edittimeline'){
+    const item = state.timelineItems[idx];
+    html=`<div class="modal-title">แก้ไขเป้าหมายเดือน ${item.month}</div>
+      <div class="modal-field"><label class="modal-label">เดือน/ปี</label><input class="modal-inp" id="etlm" type="text" value="${item.month}"/></div>
+      <div class="modal-field"><label class="modal-label">เป้าหมายย่อย/รายละเอียด</label><input class="modal-inp" id="etls" type="text" value="${item.sub}"/></div>
+      <div class="modal-field"><label class="modal-label">จำนวนเงินออมเดือนนี้ (บาท)</label><input class="modal-inp" id="etla" type="number" value="${item.amt}"/></div>
+      <div class="modal-field"><label class="modal-label">Badge ข้อความชี้บ่ง</label><input class="modal-inp" id="etlb" type="text" value="${item.badge||''}"/></div>
+      <div class="modal-field"><label class="modal-label">สี Badge</label>
+        <select class="modal-inp" id="etlbc">
+          <option value="navy" ${item.badgeCls==='navy'?'selected':''}>น้ำเงิน (สำเร็จ)</option>
+          <option value="amber" ${item.badgeCls==='amber'?'selected':''}>ส้ม (ปัจจุบัน)</option>
+          <option value="green" ${item.badgeCls==='green'?'selected':''}>เขียว (ข่าวดี)</option>
+          <option value="red" ${item.badgeCls==='red'?'selected':''}>แดง (เร่งด่วน)</option>
+        </select>
+      </div>
+      <div class="modal-field"><label class="modal-label">ประเภทไอคอนจุดไข่ปลา</label>
+        <select class="modal-inp" id="etldc">
+          <option value="future" ${item.dotCls==='future'?'selected':''}>วงกลมสีเทา (อนาคต)</option>
+          <option value="now" ${item.dotCls==='now'?'selected':''}>วงกลมเรืองแสงส้ม (ปัจจุบัน)</option>
+          <option value="done" ${item.dotCls==='done'?'selected':''}>วงกลมสีเขียว (ผ่านแล้ว)</option>
+          <option value="goal" ${item.dotCls==='goal'?'selected':''}>วงกลมสีน้ำเงิน (เป้าหมายสูงสุด)</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="
+          state.timelineItems[${idx}].month=document.getElementById('etlm').value;
+          state.timelineItems[${idx}].sub=document.getElementById('etls').value;
+          state.timelineItems[${idx}].amt=+document.getElementById('etla').value||0;
+          state.timelineItems[${idx}].badge=document.getElementById('etlb').value;
+          state.timelineItems[${idx}].badgeCls=document.getElementById('etlbc').value;
+          state.timelineItems[${idx}].dotCls=document.getElementById('etldc').value;
           updateUI();closeModal();showToast('แก้ไขแล้ว ✓')">บันทึก</button>
       </div>`;
   }
@@ -686,6 +777,12 @@ function setType(t,btn){
   state.currentType=t;
   document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active','exp','inc','sav'));
   btn.classList.add('active',t);
+  
+  // ปรับการเลือกหมวดหมู่อัตโนมัติเบื้องต้นตามประเภท
+  if(t==='sav'){
+    const savBtn = document.querySelector('.cat-btn[data-cat="ออม"]');
+    if(savBtn) setCat(savBtn);
+  }
 }
 function setCat(btn){
   document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
@@ -710,9 +807,9 @@ async function doSave(){
   const cat=document.querySelector('.cat-btn.active')?.dataset?.cat||'อื่นๆ';
   const note=document.getElementById('note-inp').value.trim();
   const tx={date:getTodayTH(),type:state.currentType,cat,amt:a,note};
+  
   state.txs.unshift(tx);
-  if(state.currentType==='sav') state.saved+=a;
-  else if(state.currentType==='exp') state.used+=a;
+  
   state.amt='';
   document.getElementById('amt-disp').textContent='0';
   document.getElementById('note-inp').value='';
