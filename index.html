@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SaveUP 🐷</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#1a2a4a;--navy2:#243554;--navy3:#2e4268;--navy4:#3d5580;
+  --mint:#1D9E75;--mint2:#0F6E56;--mint3:#9FE1CB;--mint4:#e1f5ee;
+  --bg:#f0f4f8;--card:#ffffff;--card2:#f5f8fc;
+  --text1:#1a2a4a;--text2:#4a5a7a;--text3:#8a9ab8;
+  --red:#e74c3c;--red2:#fff0f0;--amber:#EF9F27;--amber2:#fff8ee;
+  --border:#e2e8f0;--border2:#d0dae8;
+  --shadow:0 2px 12px rgba(26,42,74,0.08)
+}
+html,body{height:100%;background:var(--navy);font-family:'Sarabun',sans-serif;font-size:15px;color:var(--text1)}
+.app{max-width:400px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--navy)}
+.topbar{background:var(--navy);padding:env(safe-area-inset-top,14px) 16px 10px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.app-name{color:#fff;font-size:18px;font-weight:600;flex:1;letter-spacing:0.3px}
+.app-tagline{color:var(--mint3);font-size:11px;display:block;margin-top:1px;font-weight:400}
+.topbar-icon{color:var(--mint3);font-size:22px;cursor:pointer;background:none;border:none;padding:4px}
+.nav{display:flex;background:var(--navy2);padding:4px 8px 0;flex-shrink:0}
+.nav-btn{flex:1;padding:8px 2px 10px;font-size:10px;color:var(--text3);background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:2px solid transparent;transition:all 0.15s;font-family:inherit}
+.nav-btn.active{color:var(--mint3);border-bottom:2px solid var(--mint)}
+.nav-btn i{font-size:20px}
+.pages{flex:1;background:var(--bg);overflow:hidden}
+.page{display:none;padding:14px;height:calc(100vh - 108px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page.active{display:block}
+
+/* Hero cards */
+.hero-card{background:var(--navy);border-radius:16px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.03)}
+.hero-label{font-size:11px;color:var(--mint3);margin-bottom:6px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase}
+.hero-val{font-size:28px;font-weight:600;color:#fff;line-height:1}
+.hero-sub{font-size:12px;color:#8a9ab8;margin-top:4px}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+
+/* Cards */
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;border:0.5px solid var(--border);box-shadow:var(--shadow)}
+.card-title{font-size:11px;font-weight:600;color:var(--text3);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:0.5px}
+.card-action{font-size:12px;color:var(--mint);cursor:pointer;background:none;border:none;font-weight:500;font-family:inherit;padding:0}
+
+/* Metric mini */
+.metric2{background:var(--card2);border-radius:12px;padding:12px;border:0.5px solid var(--border)}
+.metric2-label{font-size:11px;color:var(--text3);margin-bottom:3px}
+.metric2-val{font-size:18px;font-weight:600;color:var(--text1)}
+.metric2-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* Progress */
+.prog-bar{height:7px;background:#e8eef6;border-radius:99px;overflow:hidden;margin:8px 0}
+.prog-fill{height:100%;border-radius:99px;background:var(--mint);transition:width 0.5s ease}
+.prog-fill.amber{background:var(--amber)}
+.prog-fill.red{background:var(--red)}
+.prog-fill.navy{background:var(--navy3)}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:var(--text3)}
+
+/* Daily box */
+.daily-box{background:var(--navy);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.daily-item .dl{font-size:10px;color:var(--mint3);text-transform:uppercase;letter-spacing:0.4px}
+.daily-item .dv{font-size:20px;font-weight:600;color:#fff;margin-top:3px}
+.daily-item .ds{font-size:11px;color:#8a9ab8;margin-top:2px}
+
+/* Transactions */
+.tx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.tx-row:last-child{border-bottom:none}
+.tx-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tx-ico.exp{background:var(--red2);color:var(--red)}
+.tx-ico.inc{background:var(--mint4);color:var(--mint2)}
+.tx-ico.sav{background:#e8edf5;color:var(--navy3)}
+.tx-name{font-size:13px;font-weight:500;color:var(--text1)}
+.tx-cat{font-size:11px;color:var(--text3);margin-top:1px}
+.tx-amt{margin-left:auto;font-size:13px;font-weight:600}
+.tx-amt.exp{color:var(--red)}
+.tx-amt.inc{color:var(--mint)}
+.tx-amt.sav{color:var(--navy3)}
+
+/* Timeline */
+.tl-row{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border);position:relative}
+.tl-row:last-child{border-bottom:none}
+.tl-line{position:absolute;left:5px;top:20px;bottom:-10px;width:0.5px;background:var(--border)}
+.tl-row:last-child .tl-line{display:none}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;z-index:1}
+.tl-dot.done{background:var(--mint)}
+.tl-dot.now{background:var(--amber);box-shadow:0 0 0 3px rgba(239,159,39,0.2)}
+.tl-dot.future{background:var(--border2);border:1.5px solid #b0bcd0}
+.tl-dot.goal{background:var(--navy)}
+.tl-month{font-size:13px;font-weight:500;color:var(--text1)}
+.tl-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.tl-right{margin-left:auto;text-align:right;flex-shrink:0}
+.tl-amt{font-size:13px;font-weight:600;color:var(--text1)}
+.tl-cum{font-size:11px;color:var(--mint);margin-top:2px}
+
+/* Fix cost */
+.fix-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.fix-row:last-child{border-bottom:none}
+.fix-ico{width:36px;height:36px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;color:var(--navy3);border:0.5px solid var(--border)}
+.fix-name{font-size:13px;font-weight:500;color:var(--text1)}
+.fix-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.fix-right{margin-left:auto;text-align:right}
+.fix-amt{font-size:14px;font-weight:600;color:var(--red)}
+.fix-inst{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* Badges */
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-left:4px;font-weight:500}
+.badge.green{background:var(--mint4);color:var(--mint2)}
+.badge.amber{background:var(--amber2);color:#7a5000}
+.badge.red{background:var(--red2);color:#8a1f1f}
+.badge.navy{background:#e8edf5;color:var(--navy2)}
+
+/* Summary total */
+.summary-total{background:var(--navy);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.summary-total span{font-size:13px;color:var(--mint3)}
+.summary-total strong{font-size:16px;color:#fff;font-weight:600}
+
+/* Add form */
+.type-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.type-btn{padding:12px 4px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text3);transition:all 0.15s;font-family:inherit}
+.type-btn i{font-size:22px}
+.type-btn.active.exp{background:var(--red2);color:var(--red);border-color:var(--red)}
+.type-btn.active.inc{background:var(--mint4);color:var(--mint2);border-color:var(--mint)}
+.type-btn.active.sav{background:#e8edf5;color:var(--navy2);border-color:var(--navy3)}
+.amt-wrap{text-align:center;padding:8px 0 18px}
+.amt-label{font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.amt-display{font-size:40px;font-weight:600;color:var(--navy)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.cat-btn{padding:10px 4px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text3);font-family:inherit}
+.cat-btn i{font-size:18px}
+.cat-btn.active{background:var(--card2);border-color:var(--navy3);color:var(--navy);font-weight:500}
+.note-inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:14px;color:var(--text1);background:var(--card);font-family:inherit;margin-bottom:14px;outline:none}
+.note-inp:focus{border-color:var(--navy3)}
+.numpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.num-btn{padding:15px;background:var(--card);font-size:20px;font-weight:500;border:none;cursor:pointer;color:var(--text1);font-family:inherit;transition:background 0.1s}
+.num-btn:active{background:var(--card2)}
+.field-label{font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.fab{width:100%;padding:14px;background:var(--navy);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:opacity 0.15s}
+.fab:active{opacity:0.85}
+.fab i{font-size:20px}
+
+/* Recommendation */
+.rec-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.rec-row:last-child{border-bottom:none}
+.rec-ico{width:30px;height:30px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rec-ico i{font-size:15px;color:var(--mint3)}
+.rec-text{font-size:12px;color:var(--text2);line-height:1.6;flex:1}
+.rec-text strong{color:var(--navy);font-weight:600}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(10,18,35,0.6);display:flex;align-items:flex-end;z-index:200;padding:0}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:400px;margin:0 auto;animation:slideUp 0.2s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-title{font-size:16px;font-weight:600;color:var(--text1);margin-bottom:16px}
+.modal-field{margin-bottom:12px}
+.modal-label{font-size:10px;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;display:block}
+.modal-inp{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);font-size:15px;color:var(--text1);background:var(--card);font-family:inherit;outline:none}
+.modal-inp:focus{border-color:var(--navy3)}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn-cancel{padding:13px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:14px;cursor:pointer;color:var(--text2);font-family:inherit}
+.btn-ok{padding:13px;border-radius:10px;border:none;background:var(--navy);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-danger{padding:13px;border-radius:10px;border:none;background:var(--red);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* Toast */
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:500;z-index:300;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+.chip{display:inline-block;background:var(--card2);border-radius:99px;padding:3px 12px;font-size:11px;color:var(--text2);margin-bottom:12px;border:0.5px solid var(--border)}
+.sec-title{font-size:11px;font-weight:600;color:var(--text3);margin:14px 0 8px;text-transform:uppercase;letter-spacing:0.5px;display:flex;justify-content:space-between;align-items:center}
+.divider{height:0.5px;background:var(--border);margin:4px 0}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div>
+      <div class="app-name">SaveUP 🐷</div>
+      <span class="app-tagline">อยู่ดี มีเก็บ</span>
+    </div>
+    <button class="topbar-icon" onclick="openModal('salary')" aria-label="ตั้งค่าเงินเดือน"><i class="ti ti-settings" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('dashboard',this)"><i class="ti ti-home" aria-hidden="true"></i>หน้าหลัก</button>
+    <button class="nav-btn" onclick="showPage('timeline',this)"><i class="ti ti-timeline" aria-hidden="true"></i>เป้าหมาย</button>
+    <button class="nav-btn" onclick="showPage('fixcost',this)"><i class="ti ti-credit-card" aria-hidden="true"></i>Fix Cost</button>
+    <button class="nav-btn" onclick="showPage('history',this)"><i class="ti ti-list" aria-hidden="true"></i>รายการ</button>
+    <button class="nav-btn" onclick="showPage('add',this)"><i class="ti ti-plus" aria-hidden="true"></i>บันทึก</button>
+  </div>
+
+  <div class="pages">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page active">
+      <div class="chip" id="month-chip">มิถุนายน 2569</div>
+
+      <div class="hero-card">
+        <div class="hero-label">เงินคงเหลือเดือนนี้</div>
+        <div class="hero-val" id="h-remain">11,874</div>
+        <div class="hero-sub" id="h-remain-sub">44% ของรายได้สุทธิ</div>
+        <div class="prog-bar" style="margin-top:10px"><div class="prog-fill" id="h-bar" style="width:44%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9ab8;margin-top:4px">
+          <span>Fix Cost <span style="color:var(--mint3)" id="h-fixpct">56%</span></span>
+          <span>คงเหลือ <span style="color:var(--mint3)" id="h-remainpct">44%</span></span>
+        </div>
+      </div>
+
+      <div class="hero-row">
+        <div class="metric2">
+          <div class="metric2-label">งบใช้จ่าย/เดือน</div>
+          <div class="metric2-val" id="h-budget">4,000</div>
+          <div class="metric2-sub" id="h-daily">~133 บ./วัน</div>
+        </div>
+        <div class="metric2">
+          <div class="metric2-label">เงินเดือนสุทธิ</div>
+          <div class="metric2-val" id="h-net">27,125</div>
+          <div class="metric2-sub" id="h-sso-sub">หลังหัก SSO 875</div>
+        </div>
+      </div>
+
+      <div class="metric2" style="margin-bottom:10px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1">
+          <div class="metric2-label">ออมสะสม</div>
+          <div class="metric2-val" style="color:var(--mint)" id="h-saved">2,500</div>
+          <div class="metric2-sub" id="h-saved-sub">6% ของเป้า 45,000</div>
+        </div>
+        <svg width="52" height="52" viewBox="0 0 52 52" style="flex-shrink:0">
+          <circle cx="26" cy="26" r="20" fill="none" stroke="#e8eef6" stroke-width="5"/>
+          <circle cx="26" cy="26" r="20" fill="none" stroke="#1D9E75" stroke-width="5"
+            stroke-dasharray="125.7" id="mini-ring" stroke-dashoffset="118.2"
+            stroke-linecap="round" transform="rotate(-90 26 26)"/>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-title">งบกินอยู่เดือนนี้ <button class="card-action" onclick="openModal('budget')">แก้ไข</button></div>
+        <div class="daily-box">
+          <div class="daily-item">
+            <div class="dl">งบต่อวัน</div>
+            <div class="dv" id="d-perday">133</div>
+            <div class="ds">บาท / วัน</div>
+          </div>
+          <div class="daily-item">
+            <div class="dl">เหลือใช้วันนี้</div>
+            <div class="dv" id="d-today">53</div>
+            <div class="ds" id="d-today-sub">หลังหักวันนี้</div>
+          </div>
+        </div>
+        <div class="prog-row"><span id="d-used-lbl">ใช้ไป 465 บาท</span><span id="d-budget-lbl">งบ 4,000</span></div>
+        <div class="prog-bar"><div class="prog-fill amber" id="d-prog" style="width:12%"></div></div>
+        <div class="prog-row"><span id="d-remain-lbl">เหลือ 3,535 บาท</span><span id="d-pct-lbl">12%</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">รายการล่าสุด <button class="card-action" onclick="showPage('add',document.querySelectorAll('.nav-btn')[4])">+ เพิ่ม</button></div>
+        <div id="tx-preview"></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div id="timeline" class="page">
+      <div class="sec-title">ความคืบหน้า</div>
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <svg width="60" height="60" viewBox="0 0 60 60" style="flex-shrink:0">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#e8eef6" stroke-width="6"/>
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#1D9E75" stroke-width="6"
+              stroke-dasharray="150.8" id="goal-ring" stroke-dashoffset="141.7"
+              stroke-linecap="round" transform="rotate(-90 30 30)"/>
+          </svg>
+          <div style="flex:1">
+            <div style="font-size:11px;color:var(--text3)">ความคืบหน้า</div>
+            <div style="font-size:26px;font-weight:600;color:var(--navy)" id="g-pct">6%</div>
+            <div style="font-size:11px;color:var(--text3)" id="g-sub">สะสม 2,500 / เป้า 45,000</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--text3)">เหลืออีก</div>
+            <div style="font-size:20px;font-weight:600;color:var(--mint)" id="g-remain">42,500</div>
+            <div style="font-size:11px;color:var(--text3)" id="g-months">6 เดือน</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-title">ตั้งเป้าหมาย <button class="card-action" onclick="openModal('goal')">แก้ไข</button></div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="rec-row">
+          <div class="rec-ico"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+          <div class="rec-text" id="rec-text">ออม <strong>7,000/เดือน</strong> ช่วง ก.ค.–ก.ย. และ <strong>8,500/เดือน</strong> ช่วง ต.ค.–ธ.ค. จะถึงเป้า <strong>45,000</strong> ใน ธ.ค. 69</div>
+        </div>
+        <div class="rec-row">
+          <div class="rec-ico"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+          <div class="rec-text">หลัง ต.ค. 69 หนี้หมด 3 ก้อน เพิ่มได้ <strong>+3,991/เดือน</strong> ควรโปะเป็นเงินออมทันที</div>
+        </div>
+      </div>
+
+      <div class="sec-title">รายเดือน</div>
+      <div class="card">
+        <div class="tl-row">
+          <div class="tl-dot now"></div><div class="tl-line"></div>
+          <div><div class="tl-month">มิ.ย. 69 <span class="badge amber">ปัจจุบัน</span></div><div class="tl-sub">ออม 2,500 (พิเศษ)</div></div>
+          <div class="tl-right"><div class="tl-amt">2,500</div><div class="tl-cum">สะสม 2,500</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-dot future"></div><div class="tl-line"></div>
+          <div><div class="tl-month">ก.ค. 69</div><div class="tl-sub">เป้า 7,000</div></div>
+          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 9,500</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-dot future"></div><div class="tl-line"></div>
+          <div><div class="tl-month">ส.ค. 69</div><div class="tl-sub">เป้า 7,000</div></div>
+          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 16,500</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-dot future"></div><div class="tl-line"></div>
+          <div><div class="tl-month">ก.ย. 69</div><div class="tl-sub">เป้า 7,000</div></div>
+          <div class="tl-right"><div class="tl-amt">7,000</div><div class="tl-cum">สะสม 23,500</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-dot future"></div><div class="tl-line"></div>
+          <div><div class="tl-month">ต.ค. 69 <span class="badge green">หนี้หมด</span></div><div class="tl-sub">เป้า 8,500 · +3,991 ว่าง</div></div>
+          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum">สะสม 32,000</div></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-dot future"></div><div class="tl-line"></div>
+          <div><div class="tl-month">พ.ย. 69</div><div class="tl-sub">เป้า 8,500</div></div>
+          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum">สะสม 40,500</div></div>
+        </div>
+        <div class="tl-row" style="border:none">
+          <div class="tl-dot goal"></div>
+          <div><div class="tl-month">ธ.ค. 69 <span class="badge navy">ถึงเป้า!</span></div><div class="tl-sub">เป้า 8,500</div></div>
+          <div class="tl-right"><div class="tl-amt">8,500</div><div class="tl-cum" style="color:var(--mint);font-weight:600">49,000 🎉</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIX COST -->
+    <div id="fixcost" class="page">
+      <div class="sec-title">รายจ่ายประจำ <button class="card-action" onclick="openModal('addfix')"><i class="ti ti-plus" aria-hidden="true"></i> เพิ่ม</button></div>
+      <div class="card" id="fix-list">
+        <!-- rendered by JS -->
+      </div>
+      <div class="card">
+        <div class="card-title">หลัง ต.ค. 69</div>
+        <div class="fix-row"><div style="flex:1;font-size:13px;color:var(--text2)">Fix Cost ใหม่</div><div style="font-size:14px;font-weight:600;color:var(--mint)">11,260 บาท</div></div>
+        <div class="fix-row" style="border:none"><div style="flex:1;font-size:13px;color:var(--text2)">คงเหลือเพิ่มขึ้น</div><div style="font-size:14px;font-weight:600;color:var(--mint)">+3,991 บาท</div></div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="history" class="page">
+      <div class="sec-title">รายการทั้งหมด</div>
+      <div class="card" id="tx-full"></div>
+    </div>
+
+    <!-- ADD -->
+    <div id="add" class="page">
+      <div class="type-row">
+        <button class="type-btn active exp" onclick="setType('exp',this)"><i class="ti ti-trending-down" aria-hidden="true"></i>รายจ่าย</button>
+        <button class="type-btn inc" onclick="setType('inc',this)"><i class="ti ti-trending-up" aria-hidden="true"></i>รายรับ</button>
+        <button class="type-btn sav" onclick="setType('sav',this)"><i class="ti ti-piggy-bank" aria-hidden="true"></i>ออมเงิน</button>
+      </div>
+      <div class="amt-wrap">
+        <div class="amt-label">จำนวนเงิน</div>
+        <div class="amt-display">฿<span id="amt-disp">0</span></div>
+      </div>
+      <div class="field-label">หมวดหมู่</div>
+      <div class="cat-grid">
+        <button class="cat-btn active" onclick="setCat(this)" data-cat="อาหาร"><i class="ti ti-fork" aria-hidden="true"></i>อาหาร</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="เดินทาง"><i class="ti ti-bus" aria-hidden="true"></i>เดินทาง</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="ของใช้"><i class="ti ti-shopping-cart" aria-hidden="true"></i>ของใช้</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="สุขภาพ"><i class="ti ti-heart" aria-hidden="true"></i>สุขภาพ</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="หนี้"><i class="ti ti-credit-card" aria-hidden="true"></i>หนี้</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="คอนโด"><i class="ti ti-home" aria-hidden="true"></i>คอนโด</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="Bigbike"><i class="ti ti-motorbike" aria-hidden="true"></i>Bigbike</button>
+        <button class="cat-btn" onclick="setCat(this)" data-cat="อื่นๆ"><i class="ti ti-dots" aria-hidden="true"></i>อื่นๆ</button>
+      </div>
+      <div class="field-label">หมายเหตุ</div>
+      <input class="note-inp" type="text" placeholder="เช่น ซื้อผัก ตลาด" id="note-inp"/>
+      <div class="numpad">
+        <button class="num-btn" onclick="pn('1')">1</button><button class="num-btn" onclick="pn('2')">2</button><button class="num-btn" onclick="pn('3')">3</button>
+        <button class="num-btn" onclick="pn('4')">4</button><button class="num-btn" onclick="pn('5')">5</button><button class="num-btn" onclick="pn('6')">6</button>
+        <button class="num-btn" onclick="pn('7')">7</button><button class="num-btn" onclick="pn('8')">8</button><button class="num-btn" onclick="pn('9')">9</button>
+        <button class="num-btn" onclick="pn('.')">.</button><button class="num-btn" onclick="pn('0')">0</button>
+        <button class="num-btn" onclick="pd()" aria-label="ลบ"><i class="ti ti-backspace" aria-hidden="true"></i></button>
+      </div>
+      <button class="fab" onclick="doSave()"><i class="ti ti-check" aria-hidden="true"></i>บันทึก</button>
+    </div>
+
+  </div>
+</div>
+
+<div id="modal-area"></div>
+<div class="toast" id="toast"></div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+
+<script>
+// ===== CONFIG — แทนที่ค่าสองตัวนี้ =====
+const LIFF_ID   = 'YOUR_LIFF_ID';
+const SCRIPT_URL = 'YOUR_SCRIPT_URL';
+// =========================================
+
+const GOAL_DEFAULT = 45000;
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const MONTH_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const ICONS = {อาหาร:'ti-fork',เดินทาง:'ti-bus',ของใช้:'ti-shopping-cart',สุขภาพ:'ti-heart',หนี้:'ti-credit-card',คอนโด:'ti-home',Bigbike:'ti-motorbike',ออม:'ti-piggy-bank',เงินเดือน:'ti-cash',อื่นๆ:'ti-dots'};
+
+let state = {
+  salary: 28000, sso: 875, goal: GOAL_DEFAULT,
+  saved: 2500, budget: 4000, used: 465,
+  txs: [
+    {date:'2569-06-01',type:'sav',cat:'ออม',amt:2500,note:'โอนออม'},
+    {date:'2569-06-01',type:'exp',cat:'อาหาร',amt:385,note:'วัตถุดิบ'},
+    {date:'2569-06-01',type:'exp',cat:'อาหาร',amt:80,note:''},
+    {date:'2569-05-30',type:'inc',cat:'เงินเดือน',amt:27125,note:''}
+  ],
+  fixItems: [
+    {name:'คอนโด',ico:'ti-home',amt:5500,installLeft:0,note:'ตลอดไป'},
+    {name:'Bigbike',ico:'ti-motorbike',amt:2950,installLeft:34,remaining:100000,dueDate:'มี.ค. 72'},
+    {name:'iPhone',ico:'ti-device-mobile',amt:1900,installLeft:0,note:'ผ่อนรายเดือน'},
+    {name:'Aum',ico:'ti-credit-card',amt:2590,installLeft:4,remaining:10360,dueDate:'ต.ค. 69'},
+    {name:'Osaka',ico:'ti-credit-card',amt:841,installLeft:4,remaining:3364,dueDate:'ต.ค. 69'},
+    {name:'ATS',ico:'ti-credit-card',amt:560,installLeft:4,remaining:2240,dueDate:'ต.ค. 69'},
+    {name:'OK PLUS',ico:'ti-shield',amt:910,installLeft:10,remaining:9100,dueDate:'เม.ย. 70'}
+  ],
+  editFixIdx: -1,
+  currentType: 'exp',
+  amt: ''
+};
+
+function loadState(){
+  try{
+    const s=localStorage.getItem('saveup_state');
+    if(s)Object.assign(state,JSON.parse(s));
+  }catch(e){}
+}
+function saveState(){
+  try{localStorage.setItem('saveup_state',JSON.stringify(state));}catch(e){}
+}
+
+async function initLiff(){
+  try{
+    await liff.init({liffId:LIFF_ID});
+    if(liff.isLoggedIn()){
+      const p=await liff.getProfile();
+      document.querySelector('.app-tagline').textContent='สวัสดี '+p.displayName+' 👋';
+    }
+  }catch(e){console.log('LIFF init skipped:',e);}
+}
+
+async function syncToSheet(tx){
+  if(!SCRIPT_URL||SCRIPT_URL==='YOUR_SCRIPT_URL')return;
+  try{
+    await fetch(SCRIPT_URL,{
+      method:'POST',
+      body:JSON.stringify({action:'addTransaction',date:tx.date,type:tx.type,category:tx.cat,amount:tx.amt,note:tx.note})
+    });
+  }catch(e){console.log('Sync error:',e);}
+}
+
+function fmt(n){return Math.round(n).toLocaleString('th-TH');}
+
+function updateUI(){
+  const net=state.salary-state.sso;
+  const fc=state.fixItems.reduce((s,i)=>s+i.amt,0);
+  const remain=net-fc;
+  const fixPct=Math.round((fc/net)*100);
+  const remPct=100-fixPct;
+  const savPct=Math.round((state.saved/state.goal)*100);
+  const perday=Math.round(state.budget/30);
+  const todayLeft=Math.max(0,perday-Math.min(state.used,perday));
+  const budPct=Math.min(Math.round((state.used/state.budget)*100),100);
+
+  // Topbar month
+  const now=new Date();
+  const buddYear=now.getFullYear()+543;
+  document.getElementById('month-chip').textContent=MONTH_TH[now.getMonth()]+' '+buddYear;
+
+  // Hero
+  document.getElementById('h-remain').textContent=fmt(remain);
+  document.getElementById('h-remain-sub').textContent=remPct+'% ของรายได้สุทธิ';
+  document.getElementById('h-bar').style.width=remPct+'%';
+  document.getElementById('h-fixpct').textContent=fixPct+'%';
+  document.getElementById('h-remainpct').textContent=remPct+'%';
+  document.getElementById('h-budget').textContent=fmt(state.budget);
+  document.getElementById('h-daily').textContent='~'+fmt(perday)+' บ./วัน';
+  document.getElementById('h-net').textContent=fmt(net);
+  document.getElementById('h-sso-sub').textContent='หลังหัก SSO '+fmt(state.sso);
+  document.getElementById('h-saved').textContent=fmt(state.saved);
+  document.getElementById('h-saved-sub').textContent=savPct+'% ของเป้า '+fmt(state.goal);
+  const mc=125.7;
+  document.getElementById('mini-ring').setAttribute('stroke-dashoffset',(mc-(mc*(savPct/100))).toFixed(1));
+
+  // Daily
+  document.getElementById('d-perday').textContent=fmt(perday);
+  document.getElementById('d-today').textContent=fmt(todayLeft);
+  document.getElementById('d-today-sub').textContent='หลังหัก '+fmt(Math.min(state.used,perday))+' บาท';
+  document.getElementById('d-used-lbl').textContent='ใช้ไป '+fmt(state.used)+' บาท';
+  document.getElementById('d-budget-lbl').textContent='งบ '+fmt(state.budget);
+  document.getElementById('d-prog').style.width=budPct+'%';
+  document.getElementById('d-remain-lbl').textContent='เหลือ '+fmt(state.budget-state.used)+' บาท';
+  document.getElementById('d-pct-lbl').textContent=budPct+'%';
+
+  // Goal ring
+  document.getElementById('g-pct').textContent=savPct+'%';
+  document.getElementById('g-sub').textContent='สะสม '+fmt(state.saved)+' / เป้า '+fmt(state.goal);
+  document.getElementById('g-remain').textContent=fmt(Math.max(0,state.goal-state.saved));
+  document.getElementById('g-months').textContent=state.goal+' บาท';
+  const gc=150.8;
+  document.getElementById('goal-ring').setAttribute('stroke-dashoffset',(gc-(gc*(savPct/100))).toFixed(1));
+
+  // Tx preview (5 rows)
+  const prev=state.txs.slice(0,5);
+  document.getElementById('tx-preview').innerHTML=renderTxList(prev);
+
+  // Tx full
+  document.getElementById('tx-full').innerHTML=renderTxList(state.txs)+
+    `<button class="fab" style="margin-top:10px" onclick="openModal('addtx')"><i class="ti ti-plus" aria-hidden="true"></i>เพิ่มรายการ</button>`;
+
+  // Fix list
+  renderFixList();
+
+  saveState();
+}
+
+function renderTxList(list){
+  if(!list.length)return '<div style="text-align:center;padding:16px;color:var(--text3);font-size:13px">ยังไม่มีรายการ</div>';
+  return list.map((t,i)=>`
+    <div class="tx-row">
+      <div class="tx-ico ${t.type}"><i class="ti ${ICONS[t.cat]||'ti-dots'}" aria-hidden="true"></i></div>
+      <div>
+        <div class="tx-name">${t.cat}${t.note?' · '+t.note:''}</div>
+        <div class="tx-cat">${t.date}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="tx-amt ${t.type}">${t.type==='inc'?'+':'-'}${fmt(t.amt)}</div>
+        <button onclick="openModal('edittx',${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px;padding:4px" aria-label="แก้ไข"><i class="ti ti-edit" aria-hidden="true"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+function renderFixList(){
+  const total=state.fixItems.reduce((s,i)=>s+i.amt,0);
+  const html=state.fixItems.map((item,idx)=>{
+    let instBadge='';
+    if(item.installLeft>0){
+      const cls=item.installLeft<=4?'red':item.installLeft<=10?'amber':'navy';
+      instBadge=`<span class="badge ${cls}">${item.installLeft} งวด</span>`;
+    }
+    const sub=item.dueDate?`หมด ${item.dueDate}${item.remaining?' · เหลือ '+fmt(item.remaining):''}`:item.note||'';
+    return `<div class="fix-row">
+      <div class="fix-ico"><i class="ti ${item.ico}" aria-hidden="true"></i></div>
+      <div style="flex:1">
+        <div class="fix-name">${item.name}${instBadge}</div>
+        <div class="fix-sub">${sub}</div>
+      </div>
+      <div class="fix-right">
+        <div class="fix-amt">${fmt(item.amt)}</div>
+        <div class="fix-inst" style="display:flex;gap:6px;justify-content:flex-end;margin-top:3px">
+          <button onclick="openModal('editfix',${idx})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:2px" aria-label="แก้ไข"><i class="ti ti-edit" aria-hidden="true"></i></button>
+          <button onclick="deleteFix(${idx})" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:13px;padding:2px" aria-label="ลบ"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('fix-list').innerHTML=html+
+    `<div class="summary-total"><span>Fix Cost รวม</span><strong>${fmt(total)} บาท</strong></div>`;
+}
+
+function deleteFix(idx){
+  if(confirm('ลบ '+state.fixItems[idx].name+'?')){
+    state.fixItems.splice(idx,1);
+    updateUI();
+    showToast('ลบแล้ว');
+  }
+}
+
+function openModal(type,idx){
+  let html='';
+  if(type==='salary'){
+    html=`<div class="modal-title">แก้ไขเงินเดือน</div>
+      <div class="modal-field"><label class="modal-label">เงินเดือน (บาท)</label><input class="modal-inp" id="mi1" type="number" value="${state.salary}"/></div>
+      <div class="modal-field"><label class="modal-label">SSO (บาท)</label><input class="modal-inp" id="mi2" type="number" value="${state.sso}"/></div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="state.salary=+document.getElementById('mi1').value||state.salary;state.sso=+document.getElementById('mi2').value||0;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='budget'){
+    html=`<div class="modal-title">แก้ไขงบกินอยู่</div>
+      <div class="modal-field"><label class="modal-label">งบต่อเดือน (บาท)</label><input class="modal-inp" id="mb1" type="number" value="${state.budget}"/></div>
+      <div class="modal-field"><label class="modal-label">ยอดที่ใช้ไปแล้ว (บาท)</label><input class="modal-inp" id="mb2" type="number" value="${state.used}"/></div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="state.budget=+document.getElementById('mb1').value||state.budget;state.used=+document.getElementById('mb2').value||0;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='goal'){
+    html=`<div class="modal-title">ตั้งเป้าหมายออม</div>
+      <div class="modal-field"><label class="modal-label">เป้าหมาย (บาท)</label><input class="modal-inp" id="mg1" type="number" value="${state.goal}"/></div>
+      <div class="modal-field"><label class="modal-label">ออมสะสมแล้ว (บาท)</label><input class="modal-inp" id="mg2" type="number" value="${state.saved}"/></div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="state.goal=+document.getElementById('mg1').value||state.goal;state.saved=+document.getElementById('mg2').value||0;updateUI();closeModal();showToast('บันทึกแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='addfix'){
+    html=`<div class="modal-title">เพิ่มรายจ่ายประจำ</div>
+      <div class="modal-field"><label class="modal-label">ชื่อรายการ</label><input class="modal-inp" id="fn" type="text" placeholder="เช่น Netflix"/></div>
+      <div class="modal-field"><label class="modal-label">จำนวน (บาท/เดือน)</label><input class="modal-inp" id="fa" type="number" placeholder="0"/></div>
+      <div class="modal-field"><label class="modal-label">งวดที่เหลือ (0 = ตลอดไป)</label><input class="modal-inp" id="fi" type="number" placeholder="0" value="0"/></div>
+      <div class="modal-field"><label class="modal-label">วันหมด (เช่น ธ.ค. 70)</label><input class="modal-inp" id="fd" type="text" placeholder="ไม่บังคับ"/></div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="
+          const n=document.getElementById('fn').value;
+          const a=+document.getElementById('fa').value;
+          if(!n||!a){alert('กรุณากรอกชื่อและจำนวน');return;}
+          state.fixItems.push({name:n,ico:'ti-credit-card',amt:a,installLeft:+document.getElementById('fi').value||0,dueDate:document.getElementById('fd').value||''});
+          updateUI();closeModal();showToast('เพิ่มแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='editfix'){
+    const item=state.fixItems[idx];
+    state.editFixIdx=idx;
+    html=`<div class="modal-title">แก้ไข ${item.name}</div>
+      <div class="modal-field"><label class="modal-label">ชื่อรายการ</label><input class="modal-inp" id="efn" type="text" value="${item.name}"/></div>
+      <div class="modal-field"><label class="modal-label">จำนวน (บาท/เดือน)</label><input class="modal-inp" id="efa" type="number" value="${item.amt}"/></div>
+      <div class="modal-field"><label class="modal-label">งวดที่เหลือ</label><input class="modal-inp" id="efi" type="number" value="${item.installLeft||0}"/></div>
+      <div class="modal-field"><label class="modal-label">ยอดหนี้คงเหลือ</label><input class="modal-inp" id="efr" type="number" value="${item.remaining||0}"/></div>
+      <div class="modal-row">
+        <button class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button class="btn-ok" onclick="
+          const i=state.editFixIdx;
+          state.fixItems[i].name=document.getElementById('efn').value;
+          state.fixItems[i].amt=+document.getElementById('efa').value||state.fixItems[i].amt;
+          state.fixItems[i].installLeft=+document.getElementById('efi').value||0;
+          state.fixItems[i].remaining=+document.getElementById('efr').value||0;
+          updateUI();closeModal();showToast('แก้ไขแล้ว ✓')">บันทึก</button>
+      </div>`;
+  } else if(type==='edittx'){
+    const tx=state.txs[idx];
+    html=`<div class="modal-title">แก้ไขรายการ</div>
+      <div class="modal-field"><label class="modal-label">จำนวน (บาท)</label><input class="modal-inp" id="ta" type="number" value="${tx.amt}"/></div>
+      <div class="modal-field"><label class="modal-label">หมายเหตุ</label><input class="modal-inp" id="tn" type="text" value="${tx.note}"/></div>
+      <div class="modal-row">
+        <button class="btn-danger" onclick="state.txs.splice(${idx},1);updateUI();closeModal();showToast('ลบแล้ว')">ลบ</button>
+        <button class="btn-ok" onclick="
+          state.txs[${idx}].amt=+document.getElementById('ta').value||state.txs[${idx}].amt;
+          state.txs[${idx}].note=document.getElementById('tn').value;
+          updateUI();closeModal();showToast('แก้ไขแล้ว ✓')">บันทึก</button>
+      </div>`;
+  }
+  document.getElementById('modal-area').innerHTML=
+    `<div class="modal-bg" onclick="closeModalBg(event)"><div class="modal">${html}</div></div>`;
+  setTimeout(()=>{const inp=document.querySelector('.modal-inp');if(inp)inp.focus();},100);
+}
+
+function closeModal(){document.getElementById('modal-area').innerHTML='';}
+function closeModalBg(e){if(e.target.classList.contains('modal-bg'))closeModal();}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+function pn(v){
+  if(v==='.'&&state.amt.includes('.'))return;
+  if(state.amt===''&&v==='0')return;
+  state.amt+=v;
+  if(state.amt.length>10)state.amt=state.amt.slice(0,-1);
+  document.getElementById('amt-disp').textContent=state.amt||'0';
+}
+function pd(){
+  state.amt=state.amt.slice(0,-1);
+  document.getElementById('amt-disp').textContent=state.amt||'0';
+}
+function setType(t,btn){
+  state.currentType=t;
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active','exp','inc','sav'));
+  btn.classList.add('active',t);
+}
+function setCat(btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function getTodayTH(){
+  const d=new Date();
+  const y=d.getFullYear()+543;
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const dd=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${dd}`;
+}
+
+async function doSave(){
+  const a=parseFloat(state.amt)||0;
+  if(a<=0){
+    document.getElementById('amt-disp').style.color='var(--red)';
+    setTimeout(()=>document.getElementById('amt-disp').style.color='var(--navy)',500);
+    return;
+  }
+  const cat=document.querySelector('.cat-btn.active')?.dataset?.cat||'อื่นๆ';
+  const note=document.getElementById('note-inp').value.trim();
+  const tx={date:getTodayTH(),type:state.currentType,cat,amt:a,note};
+  state.txs.unshift(tx);
+  if(state.currentType==='sav') state.saved+=a;
+  else if(state.currentType==='exp') state.used+=a;
+  state.amt='';
+  document.getElementById('amt-disp').textContent='0';
+  document.getElementById('note-inp').value='';
+  updateUI();
+  showToast('บันทึกแล้ว ✓');
+  showPage('dashboard',document.querySelectorAll('.nav-btn')[0]);
+  await syncToSheet(tx);
+}
+
+// Init
+loadState();
+initLiff();
+updateUI();
+</script>
+</body>
+</html>
